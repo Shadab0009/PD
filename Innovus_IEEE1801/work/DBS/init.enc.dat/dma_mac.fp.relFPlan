@@ -1,0 +1,7 @@
+relativePlace ethernet_mac_2/tx_fifo_module_from_dma/fifo1/dual_port_ram_4_tx_fifo/ram2P1024x32 -orientation R0 -x 250.0000 -y 250.0000
+relativePlace ethernet_mac_2/rx_fifo_module_to_dma/data/dual_port_ram_4_tx_fifo/ram2P1024x32 -orientation R0 -x 250.0000 -y 622.7000
+relativePlace ethernet_mac_2/rx_fifo_module_to_dma/pkt_cntr/dual_port_ram_4_tx_fifo/a -orientation R0 -x 1200.0000 -y 250.0000
+relativePlace ethernet_mac_1/tx_fifo_module_from_dma/fifo1/dual_port_ram_4_tx_fifo/ram2P1024x32 -orientation R0 -x 250.0000 -y 1630.0000
+relativePlace ethernet_mac_1/rx_fifo_module_to_dma/data/dual_port_ram_4_tx_fifo/ram2P1024x32 -orientation R0 -x 250.0000 -y 2002.7000
+relativePlace ethernet_mac_1/rx_fifo_module_to_dma/pkt_cntr/dual_port_ram_4_tx_fifo/a -orientation R0 -x 1200.0000 -y 1630.0000
+relativePlace dma_dut/dmamaster_dut/internal_memory/RAM4096x32 -orientation R90 -x 1200.0000 -y 1080.0000

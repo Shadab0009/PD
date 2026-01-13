@@ -1,0 +1,102 @@
+#-------------------------------------------------------------------------------
+#                                  settings
+#-------------------------------------------------------------------------------
+upf_version 2.0
+#-------------------------------------------------------------------------------
+#                            create power domains
+#-------------------------------------------------------------------------------
+create_power_domain PDcore -elements {.} 
+create_power_domain PD1 -elements inst1
+create_power_domain PD2 -elements inst2
+#-------------------------------------------------------------------------------
+#                      create supply nets & supply ports
+#-------------------------------------------------------------------------------
+create_supply_net VSS -domain PDcore
+create_supply_port VSS
+connect_supply_net VSS -ports VSS
+create_supply_net VDD -domain PDcore
+create_supply_port VDD
+connect_supply_net VDD -ports VDD
+create_supply_set SS_PDcore -function {power VDD} -function {ground VSS}
+
+create_supply_net VDDm
+create_supply_port VDDm
+connect_supply_net VDDm -ports VDDm
+create_supply_set SS_PD09 -function {power VDDm} -function {ground VSS}
+
+create_supply_net VSS -domain PD1 -reuse 
+create_supply_net VDD1 -domain PD1
+create_supply_set SS_PD1 -function {power VDD1} -function {ground VSS}
+
+create_supply_net VSS -domain PD2 -reuse 
+create_supply_net VDD2 -domain PD2
+create_supply_set SS_PD2 -function {power VDD2} -function {ground VSS}
+
+create_supply_net VDDm -domain PD2 -reuse 
+create_supply_net VDDm -domain PD1 -reuse 
+
+create_power_domain PDcore -supply {primary SS_PDcore} -update
+create_power_domain PD1 -supply {primary SS_PD1} -update
+create_power_domain PD2 -supply {primary SS_PD2} -update
+#-------------------------------------------------------------------------------
+#			associate top level ports with supply sets
+#-------------------------------------------------------------------------------
+set_port_attributes -ports {clk reset pso1 pso2 iso1_n iso2_n restore1 restore2} -driver_supply SS_PDcore
+set_port_attributes -ports {out1} -receiver_supply SS_PDcore
+
+#-------------------------------------------------------------------------------
+#                            create power switches
+#-------------------------------------------------------------------------------
+create_power_switch pwr_switch_rule1 -domain PD1 -input_supply_port {ExtVDD VDDm \
+    } -output_supply_port {VDD VDD1} -on_state {state0 ExtVDD { !PSO }} -control_port \
+     {PSO pso1}
+#map_power_switch pwr_switch_rule1 -domain PD1 -lib_cells HSWX1
+
+create_power_switch pwr_switch_rule2 -domain PD2 -input_supply_port {ExtVDD VDDm \
+    } -output_supply_port {VDD VDD2} -on_state {state0 ExtVDD { !PSO }} -control_port \
+     {PSO pso2}
+#map_power_switch pwr_switch_rule2 -domain PD2 -lib_cells HSWX1
+
+#-------------------------------------------------------------------------------
+#                          set isolation strategies
+#-------------------------------------------------------------------------------
+
+set_isolation iso_rule1 -domain PD1 -applies_to outputs -clamp_value 0 \
+     -isolation_supply_set SS_PDcore -isolation_signal {iso1_n} \
+     -location parent -isolation_sense low -elements {inst1/count[3]}
+
+set_isolation iso_rule2 -domain PD2 -applies_to outputs -clamp_value 0 \
+     -isolation_supply_set SS_PDcore -isolation_signal {iso2_n} \
+     -location parent -isolation_sense low -elements {inst2/count[2]}
+ 
+#-------------------------------------------------------------------------------
+#                          set retention strategies
+#-------------------------------------------------------------------------------
+set_retention SRPG_rule1 -domain PD1 -retention_supply_set SS_PD09 -save_signal {restore1 posedge \
+    } -restore_signal {restore1 negedge}
+set_retention SRPG_rule2 -domain PD2 -retention_supply_set SS_PD09 -save_signal {restore2 posedge \
+    } -restore_signal {restore2 negedge}
+#-------------------------------------------------------------------------------
+#                        set level shifter strategies
+#-------------------------------------------------------------------------------
+set_level_shifter shifter_rule1 -domain PD1 -applies_to outputs \
+     -location parent -source SS_PD1 -sink SS_PDcore -input_supply_set SS_PD1 -output_supply_set SS_PDcore
+
+set_level_shifter shifter_rule2 -domain PD2 -applies_to outputs \
+     -location parent -source SS_PD2 -sink SS_PDcore -input_supply_set SS_PD2 -output_supply_set SS_PDcore
+
+set_level_shifter shifter_rule3 -domain PDcore -applies_to inputs \
+	-location self -source SS_PDcore -input_supply_set SS_PDcore -output_supply_set SS_PD09 -rule high_to_low
+#-------------------------------------------------------------------------------
+#                          create power state table
+#-------------------------------------------------------------------------------
+add_power_state SS_PDcore -state high {-supply_expr {power == `{FULL_ON, 1.08} && ground == `{FULL_ON,0.0}}} -simstate NORMAL
+add_power_state SS_PD09   -state low {-supply_expr {power == `{FULL_ON, 0.9} && ground == `{FULL_ON,0.0}}} -simstate NORMAL
+add_power_state SS_PD1    -state low {-supply_expr {power == `{FULL_ON, 0.9} && ground == `{FULL_ON,0.0}}} -simstate NORMAL
+add_power_state SS_PD1	  -state off {-supply_expr {power == `{OFF} && ground == `{FULL_ON,0.0}}} -simstate CORRUPT
+add_power_state SS_PD2    -state low {-supply_expr {power == `{FULL_ON, 0.9} && ground == `{FULL_ON,0.0}}} -simstate NORMAL
+add_power_state SS_PD2	  -state off {-supply_expr {power == `{OFF} && ground == `{FULL_ON,0.0}}} -simstate CORRUPT
+add_power_state PDcore	  -state PMon  {-logic_expr {SS_PDcore == high && SS_PD09 == low && SS_PD1 == low && SS_PD2 == low}} \
+			  -state PMoff {-logic_expr {SS_PDcore == high && SS_PD09 == low && SS_PD1 == off && SS_PD2 == off}} \
+			  -state PM1   {-logic_expr {SS_PDcore == high && SS_PD09 == low && SS_PD1 == off && SS_PD2 == low}} \
+			  -state PM2   {-logic_expr {SS_PDcore == high && SS_PD09 == low && SS_PD1 == low && SS_PD2 == off}} \

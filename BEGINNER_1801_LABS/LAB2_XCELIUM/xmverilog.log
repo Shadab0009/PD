@@ -1,0 +1,264 @@
+xmverilog(64): 22.09-s003: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xmverilog	22.09-s003: Started on Dec 10, 2025 at 16:23:20 IST
+xmverilog
+	-f run.f
+		-define
+		UPF
+		-lps_1801
+		./tb_top.upf
+		-lps_verbose
+		3
+		-gui
+		-access
+		rwc
+		tb.v
+		../RTL/top.v
+		+tcl+run.tcl
+Compiling UPF package (upf_package.sv)
+file: /home/install/XCELIUM2209/tools/inca/files/1801/upf_package.sv
+	package worklib.UPF:sv
+		errors: 0, warnings: 0
+file: tb.v
+      $supply_on("tb.top_inst.VSS",0.0);  
+               |
+xmvlog: *W,NOSYST (tb.v,18|15): System function '$supply_on' invoked as a task. Return value will be ignored.
+      $supply_on("tb.top_inst.VDD",1.08);  
+               |
+xmvlog: *W,NOSYST (tb.v,19|15): System function '$supply_on' invoked as a task. Return value will be ignored.
+      $supply_on("tb.top_inst.VDDm",0.9);  
+               |
+xmvlog: *W,NOSYST (tb.v,20|15): System function '$supply_on' invoked as a task. Return value will be ignored.
+	module worklib.tb:v
+		errors: 0, warnings: 3
+file: ../RTL/top.v
+	module worklib.counter5:v
+		errors: 0, warnings: 0
+	module worklib.top:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.counter5:v <0x50cc4f8f>
+			streams:   2, words:   711
+		worklib.top:v <0x19d3f280>
+			streams:   0, words:     0
+		worklib.tb:v <0x4cbc59c6>
+			streams:  10, words:  7456
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		              Instances  Unique
+		Modules:              4       3
+		Registers:           10       9
+		Scalar wires:         9       -
+		Expanded wires:      10       2
+		Always blocks:        2       1
+		Initial blocks:       2       2
+		Cont. assignments:    0       1
+		Pseudo assignments:   8       8
+	Writing initial simulation snapshot: worklib.tb:v
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+
+
+..... Power Static Information ......
+
+LPS OPTIONS
+
+	-lps_verbose: 3
+
+UPF FILES
+
+	./tb_top.upf
+	./top.upf
+
+POWER DOMAINS
+
+Domain: PDcore (default)
+	Scope: tb.top_inst
+	Source: ./top.upf : line 8
+	Primary Supply Set: SS_PDcore
+		Source: ./top.upf : line 20
+	Supply Nets: VDD(power) VSS(ground) 
+	Instances: tb.top_inst
+
+Domain: PD1
+	Scope: tb.top_inst
+	Source: ./top.upf : line 9
+	Primary Supply Set: SS_PD1
+		Source: ./top.upf : line 29
+	Supply Nets: VDD1(power) VSS(ground) 
+	Instances: inst1
+	Isolation: iso_rule1
+		Scope: tb.top_inst
+		Source: ./top.upf : line 64
+		Control Condition: !(tb.top_inst.iso1_n)
+		Isolation Output: low
+		Isolation Location: parent
+		Supply Set: SS_PDcore.isolation
+		Source: ./top.upf : line 20
+		Ports: inst1.count[3]
+	State Retention: SRPG_rule1
+		Scope: tb.top_inst
+		Source: ./top.upf : line 75
+		Supply Set: SS_PD09.retention
+		Source: ./top.upf : line 25
+		Save Signal: (tb.top_inst.restore1)
+		Restore Signal: !(tb.top_inst.restore1)
+		Parameters: RET_SUP_COR, SAV_RES_COR
+		Registers: inst1.count
+
+Domain: PD2
+	Scope: tb.top_inst
+	Source: ./top.upf : line 10
+	Primary Supply Set: SS_PD2
+		Source: ./top.upf : line 33
+	Supply Nets: VDD2(power) VSS(ground) 
+	Instances: inst2
+	Isolation: iso_rule2
+		Scope: tb.top_inst
+		Source: ./top.upf : line 68
+		Control Condition: !(tb.top_inst.iso2_n)
+		Isolation Output: low
+		Isolation Location: parent
+		Supply Set: SS_PDcore.isolation
+		Source: ./top.upf : line 20
+		Ports: inst2.count[2]
+	State Retention: SRPG_rule2
+		Scope: tb.top_inst
+		Source: ./top.upf : line 77
+		Supply Set: SS_PD09.retention
+		Source: ./top.upf : line 25
+		Save Signal: (tb.top_inst.restore2)
+		Restore Signal: !(tb.top_inst.restore2)
+		Parameters: RET_SUP_COR, SAV_RES_COR
+		Registers: inst2.count
+
+Domain: PD_dummy (default)
+	Scope: tb
+	Source: ./tb_top.upf : line 4
+	Primary Supply Set: SS_dummy
+		Source: ./tb_top.upf : line 3
+	Supply Nets: SS_dummy_power_sn_0(power) SS_dummy_ground_sn_1(ground) 
+	Instances: tb
+
+..... End of Power Static Information ......
+
+
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /home/install/XCELIUM2209/tools/xcelium/files/xmsimrc
+xcelium> probe -create -shm tb -depth all -all
+Created default SHM database xcelium.shm
+Created probe 1
+xcelium> probe -create -power
+Created probe 2
+xcelium> input restore.tcl
+xcelium> 
+xcelium> # NC-Sim Command File
+xcelium> # TOOL:	ncsim	08.20-d001
+xcelium> #
+xcelium> #
+xcelium> # You can restore this configuration with:
+xcelium> #
+xcelium> #     ncverilog -f run.f +tcl+restore.tcl
+xcelium> #
+xcelium> 
+xcelium> set tcl_prompt1 {puts -nonewline "ncsim> "}
+puts -nonewline "ncsim> "
+ncsim> set tcl_prompt2 {puts -nonewline "> "}
+puts -nonewline "> "
+ncsim> set vlog_format %h
+%h
+ncsim> set vhdl_format %v
+%v
+ncsim> set real_precision 6
+6
+ncsim> set display_unit auto
+auto
+ncsim> set time_unit module
+module
+ncsim> set heap_garbage_size -200
+-200
+ncsim> set heap_garbage_time 0
+0
+ncsim> set assert_report_level note
+note
+ncsim> set assert_stop_level error
+error
+ncsim> set autoscope yes
+yes
+ncsim> set assert_1164_warnings yes
+yes
+ncsim> set pack_assert_off {}
+ncsim> set severity_pack_assert_off {note warning}
+note warning
+ncsim> set assert_output_stop_level failed
+failed
+ncsim> set tcl_debug_level 0
+0
+ncsim> set relax_path_name 1
+1
+ncsim> set vhdl_vcdmap XX01ZX01X
+XX01ZX01X
+ncsim> set intovf_severity_level ERROR
+ERROR
+ncsim> set probe_screen_format 0
+0
+ncsim> set rangecnst_severity_level ERROR
+ERROR
+ncsim> set textio_severity_level ERROR
+ERROR
+ncsim> set vital_timing_checks_on 1
+1
+ncsim> set vlog_code_show_force 0
+0
+ncsim> set assert_count_attempts 1
+1
+ncsim> set tcl_all64 false
+false
+ncsim> set tcl_runerror_exit false
+false
+ncsim> set assert_report_incompletes 1
+1
+ncsim> alias . run
+ncsim> alias quit exit
+ncsim> database -open -vcd -into verilog.dump _verilog.dump1 -timescale fs
+Created VCD database _verilog.dump1
+ncsim> database -open -vcd -into test.vcd _test.vcd1 -timescale fs
+Created VCD database _test.vcd1
+ncsim> database -open -shm -into ncsim.shm ncsim.shm -default
+Created default SHM database ncsim.shm
+ncsim> probe -create -database ncsim.shm tb -all -depth all
+Created probe 3
+ncsim> probe -create -database ncsim.shm tb.top_inst.clk tb.top_inst.reset -waveform
+Created probe 4
+ncsim> probe -create -database ncsim.shm tb -all -depth all
+Created probe 5
+ncsim> probe -create -database ncsim.shm tb.top_inst.iso1_n tb.top_inst.pso1 tb.top_inst.restore1 tb.top_inst.inst1.count -waveform
+Created probe 6
+ncsim> probe -create -database ncsim.shm tb -all -depth all
+Created probe 7
+ncsim> probe -create -database ncsim.shm tb.top_inst.iso2_n tb.top_inst.pso2 tb.top_inst.restore2 tb.top_inst.inst2.count -waveform
+Created probe 8
+ncsim> probe -create -database ncsim.shm tb -all -depth all
+Created probe 9
+ncsim> probe -create -database ncsim.shm tb.top_inst.out1 -waveform
+Created probe 10
+ncsim> run
+xmsim: *W,DFUSE: $dumpfile test.vcd is already in use (VCD file).
+            File: ./tb.v, line = 16, pos = 14
+           Scope: tb
+            Time: 0 FS + 0
+
+xmsim: *W,VCDFUSE: Default VCD file name verilog.dump already in use (VCD file).
+            Time: 0 FS + 18
+
+Simulation complete via $finish(1) at time 3400 NS + 0
+./tb.v:66       $finish;
+ncsim> ^C
+xcelium> exit
+TOOL:	xmverilog	22.09-s003: Exiting on Dec 10, 2025 at 17:11:52 IST  (total: 00:48:32)

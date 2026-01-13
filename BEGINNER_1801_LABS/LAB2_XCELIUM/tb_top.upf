@@ -1,0 +1,5 @@
+upf_version 2.0
+set_design_top tb
+create_supply_set SS_dummy
+create_power_domain PD_dummy -supply {primary SS_dummy} -include_scope
+load_upf ./top.upf -scope top_inst

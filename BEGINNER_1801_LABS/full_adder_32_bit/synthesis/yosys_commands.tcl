@@ -1,0 +1,1 @@
+/home/shadab/rtl/RTL_to_GDS/lab_5_updated/yosys_commands.tcl

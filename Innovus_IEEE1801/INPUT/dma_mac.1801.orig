@@ -1,0 +1,181 @@
+upf_version 2.0
+
+#################################################
+#
+#       Design part of the CPF
+#
+#################################################
+
+
+set_design_top dma_mac
+
+create_supply_port VDD
+create_supply_port VDDm
+#create_supply_port VDDau
+#create_supply_port VDDlu
+create_supply_port VSS
+
+#create_power_nets -nets VDD -voltage 1.08
+#create_power_nets -nets VDDm -voltage 0.9
+#create_power_nets -nets VDDau -voltage 0.9 -internal
+#create_power_nets -nets VDDlu -voltage 0.9 -internal
+#create_ground_nets -nets VSS 
+
+create_supply_net VDD
+create_supply_net VDDm
+create_supply_net VSS
+
+connect_supply_net VDD -ports VDD
+connect_supply_net VDDm -ports VDDm
+connect_supply_net VSS -ports VSS
+
+create_supply_net VDDau
+create_supply_net VDDlu
+
+create_supply_set Set_VDD_VSS -function {power VDD} -function {ground VSS}
+create_supply_set Set_VDDm_VSS -function {power VDDm} -function {ground VSS}
+create_supply_set Set_VDDau_VSS -function {power VDDau} -function {ground VSS}
+create_supply_set Set_VDDlu_VSS -function {power VDDlu} -function {ground VSS}
+
+###################################
+### Create 4 power domains: 
+### default PD: PDcore 1.08 Volts
+### PD09: 0.9 volts always-on
+### PDmac1: 0.9 volts can be shut-off
+### PDmac2: 0.9 volts can be shut-off
+########################################
+
+
+### PDcore
+
+create_power_domain PDcore -include_scope \
+   -supply {primary Set_VDD_VSS}
+ 
+### PDV09
+
+create_power_domain PD09 -elements {}\
+        -supply {primary Set_VDDm_VSS}
+
+### PDmac1
+
+create_power_domain PDmac1 \
+        -elements ethernet_mac_1 \
+        -supply {primary Set_VDDau_VSS} \
+        -supply {ao_set1 Set_VDDm_VSS}
+
+create_power_switch pwr_switch_rule1 -domain PDmac1 \
+   -output_supply_port   {VDD VDDau} \
+   -input_supply_port    {ExtVDD PDmac1.ao_set1.power} \
+   -control_port         {PSO {pcm_inst/pse[0]}} \
+   -on_state             {full_on ExtVDD {!PSO}} \
+   -off_state            {full_off {PSO}}
+map_power_switch pwr_switch_rule1 -domain PDmac1\
+    -lib_cells HSWX1
+
+###PDmac2
+
+create_power_domain PDmac2 \
+        -elements ethernet_mac_2 \
+        -supply {primary Set_VDDlu_VSS} \
+        -supply {ao_set2 Set_VDDm_VSS}
+create_power_switch pwr_switch_rule2 -domain PDmac2 \
+   -output_supply_port   {VDD VDDlu} \
+   -input_supply_port    {ExtVDD PDmac2.ao_set2.power} \
+   -control_port         {PSO {pcm_inst/pse[1]}} \
+   -on_state             {full_on ExtVDD {!PSO}} \
+   -off_state            {full_off {PSO}}
+map_power_switch pwr_switch_rule2 -domain PDmac2\
+    -lib_cells HSWX1
+
+
+# define power states
+add_port_state -state {VSS_nom 0} VSS
+add_port_state -state {VDD_nom 1.08} VDD
+add_port_state -state {VDDm_nom 0.9} VDDm
+add_port_state -state {VDDau_nom 0.9} -state {VDDau_off off} pwr_switch_rule1/VDD
+add_port_state -state {VDDlu_nom 0.9} -state {VDDlu_off off} pwr_switch_rule2/VDD
+
+create_pst desn_pst   -supplies  [list  VDD        VDDm       VDDau        VDDlu        VSS     ]
+add_pst_state PMmacon -pst desn_pst -state   {  VDD_nom    VDDm_nom   VDDau_nom    VDDlu_nom    VSS_nom }
+add_pst_state PMmacoff -pst desn_pst -state  {  VDD_nom    VDDm_nom   VDDau_off    VDDlu_off    VSS_nom } 
+add_pst_state PMmac1  -pst desn_pst -state   {  VDD_nom    VDDm_nom   VDDau_off    VDDlu_nom    VSS_nom } 
+add_pst_state PMmac2  -pst desn_pst -state   {  VDD_nom    VDDm_nom   VDDau_nom    VDDlu_off    VSS_nom } 
+     
+# state retention
+set_retention SRPG_rule1 \
+       -domain PDmac1 \
+       -restore_signal {pcm_inst/psr[0] negedge} \
+       -save_signal {pcm_inst/psr[0] posedge} \
+       -retention_supply_set  PDmac1.ao_set1
+map_retention_cell SRPG_rule1 \
+      -lib_cells SRDFFRX1 -domain PDmac1
+
+set_retention SRPG_rule2 \
+       -domain PDmac2 \
+       -restore_signal {pcm_inst/psr[1] negedge} \
+       -save_signal {pcm_inst/psr[1] posedge} \
+       -retention_supply_set PDmac2.ao_set2
+map_retention_cell SRPG_rule2 \
+      -lib_cells SRDFFRX1 -domain PDmac2
+
+# level shifter and Isolation (comb cell)
+#set_level_shifter       shifter_rule1 \
+#      -domain PDcore \
+#      -source PDmac1.Set_VDDau_VSS \
+#      -input_supply_set PDmac1.Set_VDDau_VSS \
+#      -output_supply_set  PDcore.Set_VDD_VSS \
+#      -location self -applies_to inputs -name_prefix ls_mac1_
+set_level_shifter       shifter_rule1 \
+      -domain PDcore \
+      -source Set_VDDau_VSS \
+      -input_supply_set Set_VDDau_VSS \
+      -output_supply_set  Set_VDD_VSS \
+      -location self -applies_to inputs -name_prefix ls_mac1_
+map_level_shifter_cell shifter_rule1 -domain PDcore \
+    -lib_cells LSLH_ISONL_X1_TO_ON
+
+#set_level_shifter       shifter_rule2 \
+#      -domain PDcore \
+#      -source PDmac2.Set_VDDlu_VSS \
+#      -input_supply_set PDmac2.Set_VDDlu_VSS \
+#      -output_supply_set  PDcore.Set_VDD_VSS \
+#      -location self -applies_to inputs -name_prefix ls_mac2_
+set_level_shifter       shifter_rule2 \
+      -domain PDcore \
+      -source Set_VDDlu_VSS \
+      -input_supply_set Set_VDDlu_VSS \
+      -output_supply_set  Set_VDD_VSS \
+      -location self -applies_to inputs -name_prefix ls_mac2_
+map_level_shifter_cell shifter_rule2 \
+    -lib_cells LSLH_ISONL_X1_TO_ON -domain PDcore
+
+#set_isolation iso_rule1 \
+#      -domain PDcore \
+#      -source PDmac1.Set_VDDau_VSS \
+#      -isolation_signal "pcm_inst/pice[0]" -clamp_value 0 \
+#      -isolation_sense low \
+#      -location self -name_prefix ls_mac1_
+set_isolation iso_rule1 \
+      -domain PDcore \
+      -source Set_VDDau_VSS \
+      -isolation_signal "pcm_inst/pice[0]" -clamp_value 0 \
+      -isolation_sense low \
+      -location self -name_prefix ls_mac1_
+map_isolation_cell iso_rule1 \
+      -domain PDcore -lib_cells LSLH_ISONL_X1_TO_ON
+
+#set_isolation iso_rule2 \
+#      -domain PDcore \
+#      -source PDmac2.Set_VDDlu_VSS \
+#      -isolation_signal "pcm_inst/pice[1]" -clamp_value 0 \
+#      -isolation_sense low \
+#      -location self -name_prefix ls_mac2_ 
+set_isolation iso_rule2 \
+      -domain PDcore \
+      -source Set_VDDlu_VSS \
+      -isolation_signal "pcm_inst/pice[1]" -clamp_value 0 \
+      -isolation_sense low \
+      -location self -name_prefix ls_mac2_ 
+map_isolation_cell iso_rule2 \
+      -domain PDcore -lib_cells LSLH_ISONL_X1_TO_ON
+

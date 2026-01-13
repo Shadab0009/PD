@@ -1,0 +1,4 @@
+#!/bin/csh
+rm -rf INCA_libs/*
+rm -rf xcelium.* xmverilog.* ncsim.shm/
+xmverilog -f run.f

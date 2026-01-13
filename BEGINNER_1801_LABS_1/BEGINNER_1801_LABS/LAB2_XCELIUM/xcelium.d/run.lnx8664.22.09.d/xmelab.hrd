@@ -1,0 +1,10 @@
+//
+// File created by:  xmverilog
+// Do not modify this file
+//
+-LPS_1801
+./tb_top.upf
+-LPS_VERBOSE
+3
+-ACCESS
+rwc

@@ -1,0 +1,11 @@
+Always on buffers found for each power domain:
+  PowerDomain "PD09" (pd tag = "1") is virtual.
+  PowerDomain "PDmac1" (pd tag = "2"):
+    View "av_max3"  has 0 always on buffer(s) to use.
+      2 AO cell(s) rejected because of DontUse.
+  PowerDomain "PDmac2" (pd tag = "3"):
+    View "av_max3"  has 0 always on buffer(s) to use.
+      2 AO cell(s) rejected because of DontUse.
+  PowerDomain "PDcore" (pd tag = "4"):
+    View "av_max3"  has 0 always on buffer(s) to use.
+      2 AO cell(s) rejected because of DontUse.

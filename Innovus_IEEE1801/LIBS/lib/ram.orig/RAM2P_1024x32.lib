@@ -1,0 +1,1165 @@
+/* FE Release Version: memcomp_2.1.9 */
+/*
+ *       CONFIDENTIAL AND PROPRIETARY SOFTWARE OF ARM PHYSICAL IP, INC.
+ *      
+ *       Copyright (c) 1993 - 2005 ARM Physical IP, Inc.  All Rights Reserved.
+ *      
+ *       Use of this Software is subject to the terms and conditions of the
+ *       applicable license agreement with ARM Physical IP, Inc.
+ *       In addition, this Software is protected by patents, copyright law 
+ *       and international treaties.
+ *      
+ *       The copyright notice(s) in this Software does not indicate actual or
+ *       intended publication of this Software.
+ *      name:
+ *
+ *      version:
+ *      comment:
+ *      configuration:
+ *
+ *      Synopsys model for Synchronous Dual-Port Ram
+ *
+ *      Library Name:   USERLIB
+ *      Instance Name:  RAM2P_1024x32
+ *      Words:          1024
+ *      Word Width:     32
+ *      Mux:            16
+ *      Corner:        ss_0p90v_0p90v_125c
+ *
+ *      Creation Date:  Tue Apr  1 06:52:30 2008
+ *      Version:        2008Q1V1
+ *
+ *      Verified With: Synopsys Design Compiler
+ *
+ *      Modeling Assumptions: This library contains a black box description
+ *          for a memory element.  At the library level, a
+ *          default_max_transition constraint is set to the maximum
+ *          characterized input slew.  Each output has a max_capacitance
+ *          constraint set to the highest characterized output load.  These two
+ *          constraints force Design Compiler to synthesize circuits that
+ *          operate within the characterization space.  The user can tighten
+ *          these constraints, if desired.  When writing SDF from Design
+ *          Compiler, use the version 2.1 option.  This ensures the SDF will
+ *          annotate to simulation models provided with this generator.
+ *
+ *      Modeling Limitations: 
+ *          Due to limitations of the .lib format, some data reduction was
+ *          necessary.  When reducing data, minimum values were chosen for the
+ *          fast case corner and maximum values were used for the typical and
+ *          best case corners.  It is recommended that critical timing and
+ *          setup and hold times be checked at all corners.
+ *
+ *      Known Bugs: None.
+ *
+ *      Known Work Arounds: N/A
+ *
+ */
+
+library(RAM2P_1024x32) {
+  delay_model         : table_lookup;
+  revision            : 1.1;        
+  date                : "Tue Apr  1 06:52:30 2008";
+  comment             : "Copyright (c) 1993 - 2005 ARM Physical IP, Inc.  All Rights Reserved.";
+  time_unit           : "1ns";
+  voltage_unit        : "1V";
+  current_unit        : "1mA";
+  leakage_power_unit  : "1mW";
+  nom_process         : 1;
+  nom_temperature     : 125.000;
+  nom_voltage         : 0.900;
+  capacitive_load_unit(1,pf);
+
+  pulling_resistance_unit                : "1kohm";
+
+  /* additional header data */
+  default_cell_leakage_power    : 0;
+  default_fanout_load           : 1;
+  default_inout_pin_cap         : 0.005;
+  default_input_pin_cap         : 0.005;
+  default_output_pin_cap        : 0.0;
+  default_max_transition        : 0.78;
+
+  /* default attributes */
+  default_leakage_power_density : 0.0;
+  slew_derate_from_library      : 1.000;
+  slew_lower_threshold_pct_fall : 10.000;
+  slew_upper_threshold_pct_fall : 90.000;
+  slew_lower_threshold_pct_rise : 10.000;
+  slew_upper_threshold_pct_rise : 90.000;
+  input_threshold_pct_fall      : 50.000;
+  input_threshold_pct_rise      : 50.000;
+  output_threshold_pct_fall     : 50.000;
+  output_threshold_pct_rise     : 50.000;
+
+  /* k-factors */
+  k_process_cell_fall           : 1;
+  k_process_cell_leakage_power  : 0;
+  k_process_cell_rise           : 1;
+  k_process_fall_transition     : 1;
+  k_process_hold_fall           : 1;
+  k_process_hold_rise           : 1;
+  k_process_internal_power      : 0;
+  k_process_min_pulse_width_high : 1;
+  k_process_min_pulse_width_low : 1;
+  k_process_pin_cap             : 0;
+  k_process_recovery_fall       : 1;
+  k_process_recovery_rise       : 1;
+  k_process_rise_transition     : 1;
+  k_process_setup_fall          : 1;
+  k_process_setup_rise          : 1;
+  k_process_wire_cap            : 0;
+  k_process_wire_res            : 0;
+  k_temp_cell_fall              : 0.000;
+  k_temp_cell_rise              : 0.000;
+  k_temp_hold_fall              : 0.000;
+  k_temp_hold_rise              : 0.000;
+  k_temp_min_pulse_width_high   : 0.000;
+  k_temp_min_pulse_width_low    : 0.000;
+  k_temp_min_period             : 0.000;
+  k_temp_rise_propagation       : 0.000;
+  k_temp_fall_propagation       : 0.000;
+  k_temp_rise_transition        : 0.0;
+  k_temp_fall_transition        : 0.0;
+  k_temp_recovery_fall          : 0.000;
+  k_temp_recovery_rise          : 0.000;
+  k_temp_setup_fall             : 0.000;
+  k_temp_setup_rise             : 0.000;
+  k_volt_cell_fall              : 0.000;
+  k_volt_cell_rise              : 0.000;
+  k_volt_hold_fall              : 0.000;
+  k_volt_hold_rise              : 0.000;
+  k_volt_min_pulse_width_high   : 0.000;
+  k_volt_min_pulse_width_low    : 0.000;
+  k_volt_min_period             : 0.000;
+  k_volt_rise_propagation       : 0.000;
+  k_volt_fall_propagation       : 0.000;
+  k_volt_rise_transition        : 0.0;
+  k_volt_fall_transition        : 0.0;
+  k_volt_recovery_fall          : 0.000;
+  k_volt_recovery_rise          : 0.000;
+  k_volt_setup_fall             : 0.000;
+  k_volt_setup_rise             : 0.000;
+
+
+  voltage_map (VDDPE, 0.9);
+  voltage_map (VDDCE, 0.9);
+  voltage_map (VSSE, 0);
+
+  operating_conditions(ss_0p90v_0p90v_125c) {
+    process      : 1;
+    temperature  : 125.000;
+    voltage      : 0.900;
+    tree_type    : balanced_tree;
+  }
+  default_operating_conditions : ss_0p90v_0p90v_125c;
+  wire_load("sample") {
+    resistance   : 1.6e-05;
+    capacitance  : 0.0002;
+    area         : 1.7;
+    slope        : 500;
+    fanout_length(1,500);
+  }
+  lu_table_template(sram_dp_metro_bist_mux_delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  lu_table_template(sram_dp_metro_mux_mem_out_delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  lu_table_template(sram_dp_metro_mem_out_delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  lu_table_template(sram_dp_metro_bist_mux_slew_template) {
+    variable_1 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  lu_table_template(sram_dp_metro_mem_out_slew_template) {
+    variable_1 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  lu_table_template(sram_dp_metro_clk_setup_constraint_template) {
+    variable_1 : related_pin_transition;
+    variable_2 : constrained_pin_transition;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  lu_table_template(sram_dp_metro_constraint_template) {
+     variable_1 : related_pin_transition;
+     variable_2 : constrained_pin_transition;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  power_lut_template(sram_dp_metro_energy_template_clkslew_load) {
+    variable_1 : input_transition_time;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  power_lut_template(sram_dp_metro_energy_template_sigslew_load) {
+    variable_1 : input_transition_time;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+    index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  power_lut_template(sram_dp_metro_energy_template_load) {
+    variable_1 : total_output_net_capacitance;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  power_lut_template(sram_dp_metro_energy_template_clkslew) {
+    variable_1 : input_transition_time;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  power_lut_template(sram_dp_metro_energy_template_sigslew) {
+    variable_1 : input_transition_time;
+    index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+  }
+  library_features(report_delay_calculation);
+  type (sram_dp_metro_DATA) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 32;
+    bit_from : 31;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  type (sram_dp_metro_UPM) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 3;
+    bit_from : 2;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  type (sram_dp_metro_ADDRESS) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 10;
+    bit_from : 9;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  cell(RAM2P_1024x32) {
+    area : 244051.605450;
+    dont_use : TRUE;
+    dont_touch : TRUE;
+    interface_timing : TRUE;
+    power_gating_cell : "mtcmos";
+    pg_pin(VDDCE) {
+      voltage_name : VDDCE;
+      pg_type : primary_power;
+    }
+    pg_pin(VDDPE) {
+      voltage_name : VDDPE;
+      pg_type : primary_power;
+    }
+    pg_pin(VSSE) {
+      voltage_name : VSSE;
+      pg_type : primary_ground;
+    }
+    memory() {
+      type : ram;
+      address_width : 10;
+      word_width : 32;
+    }
+    bus(QA) {
+      bus_type : sram_dp_metro_DATA;
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : output;
+      max_capacitance : 0.360000;
+      memory_read() {
+        address : AA;
+      }
+     
+        timing() {
+        timing_type  : clear;
+        timing_sense : positive_unate;
+          cell_fall(sram_dp_metro_mem_out_delay_template) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            index_2 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ( \
+              "1.978741, 1.997870, 2.020825, 2.066736, 2.135602, 2.212119, 2.296288", \
+              "1.997556, 2.016685, 2.039641, 2.085551, 2.154417, 2.230934, 2.315104", \
+              "2.015618, 2.034748, 2.057703, 2.103614, 2.172479, 2.248997, 2.333166", \
+              "2.062656, 2.081786, 2.104741, 2.150651, 2.219517, 2.296035, 2.380204", \
+              "2.114962, 2.134092, 2.157047, 2.202958, 2.271823, 2.348341, 2.432510", \
+              "2.175923, 2.195053, 2.218008, 2.263919, 2.332784, 2.409302, 2.493471", \
+              "2.248926, 2.268056, 2.291011, 2.336921, 2.405787, 2.482305, 2.566474" \
+            );
+          }
+          fall_transition(sram_dp_metro_mem_out_slew_template) {
+            index_1 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ("0.102022, 0.124870, 0.152287, 0.207122, 0.289373, 0.380764, 0.481294");
+          }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        rise_power(sram_dp_metro_energy_template_load) {
+            index_1 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ("0.018879, 0.023137, 0.028247, 0.038466, 0.053794, 0.070826, 0.089561");
+          }
+          fall_power(sram_dp_metro_energy_template_load) {
+            index_1 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ("0.014783, 0.014792, 0.014801, 0.014821, 0.014851, 0.014884, 0.014920");
+          }
+      }
+    }
+    bus(QB) {
+      bus_type : sram_dp_metro_DATA;
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : output;
+      max_capacitance : 0.360000;
+      memory_read() {
+        address : AB;
+      }
+       timing() {
+       timing_type  : clear;
+        timing_sense : positive_unate;
+          cell_fall(sram_dp_metro_mem_out_delay_template) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            index_2 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ( \
+              "1.978741, 1.997870, 2.020825, 2.066736, 2.135602, 2.212119, 2.296288", \
+              "1.997556, 2.016685, 2.039641, 2.085551, 2.154417, 2.230934, 2.315104", \
+              "2.015618, 2.034748, 2.057703, 2.103614, 2.172479, 2.248997, 2.333166", \
+              "2.062656, 2.081786, 2.104741, 2.150651, 2.219517, 2.296035, 2.380204", \
+              "2.114962, 2.134092, 2.157047, 2.202958, 2.271823, 2.348341, 2.432510", \
+              "2.175923, 2.195053, 2.218008, 2.263919, 2.332784, 2.409302, 2.493471", \
+              "2.248926, 2.268056, 2.291011, 2.336921, 2.405787, 2.482305, 2.566474" \
+            );
+          }
+          fall_transition(sram_dp_metro_mem_out_slew_template) {
+            index_1 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ("0.102022, 0.124870, 0.152287, 0.207122, 0.289373, 0.380764, 0.481294");
+          }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+         rise_power(sram_dp_metro_energy_template_load) {
+            index_1 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ("0.018879, 0.023137, 0.028247, 0.038466, 0.053794, 0.070826, 0.089561");
+          }
+          fall_power(sram_dp_metro_energy_template_load) {
+            index_1 ("0.0001, 0.0006, 0.0012, 0.0024, 0.0042, 0.0062, 0.0084");
+            values ("0.014783, 0.014792, 0.014801, 0.014821, 0.014851, 0.014884, 0.014920");
+          }
+      }
+    }
+    pin(CLKA) {
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0030115;
+      clock : true;
+      max_transition : 1.000;
+      timing() {
+        related_pin : "CLKB" ;
+        timing_type : setup_rising ;
+        sdf_cond : "contA_EMAA2eq0andEMAA1eq0andEMAA0eq0";
+        rise_constraint(sram_dp_metro_clk_setup_constraint_template) {
+          index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+          index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+          values ( \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000" \
+          );
+        }
+      }
+    
+      timing() {
+        related_pin : "CLKB" ;
+        timing_type : setup_rising ;
+        sdf_cond : "contA_EMAA2eq0andEMAA1eq1andEMAA0eq0";
+        rise_constraint(sram_dp_metro_clk_setup_constraint_template) {
+          index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+          index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+          values ( \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000" \
+          );
+        }
+      }
+      
+      min_pulse_width_high : 0.150 ;
+      min_pulse_width_low : 0.533 ;
+      min_period : 10.283 ;
+      minimum_period() {
+        constraint : 10.283 ;
+        sdf_cond : "EMAA2eq1andEMAA1eq1andEMAA0eq1";
+      }
+           internal_power() {
+        related_pg_pin : "VDDCE";
+        when : "(!CENA & ! \
+                  (WENA) \
+                   ) \
+                 ";
+          rise_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("20.429965, 20.429965, 20.429965, 20.429965, 20.429965, 20.429965, 20.429965");
+          }
+          fall_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.102793, 0.102793, 0.102793, 0.102793, 0.102793, 0.102793, 0.102793");
+          }
+      }
+     
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        when : "CENA";
+          rise_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.078071, 0.078071, 0.078071, 0.078071, 0.078071, 0.078071, 0.078071");
+          }
+          fall_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.087155, 0.087155, 0.087155, 0.087155, 0.087155, 0.087155, 0.087155");
+          }
+      }
+    }
+
+    pin(CENA) {
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0001870;
+      timing() {
+        related_pin : CLKA;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.731619, 0.749561, 0.766786, 0.811641, 0.861520, 0.919652, 0.989267", \
+          "0.719878, 0.737820, 0.755044, 0.799900, 0.849779, 0.907911, 0.977526", \
+          "0.708606, 0.726548, 0.743773, 0.788628, 0.838507, 0.896639, 0.966254", \
+          "0.679253, 0.697195, 0.714419, 0.759275, 0.809154, 0.867286, 0.936901", \
+          "0.646612, 0.664554, 0.681779, 0.726634, 0.776513, 0.834645, 0.904260", \
+          "0.608570, 0.626512, 0.643737, 0.688592, 0.738471, 0.796603, 0.866218", \
+          "0.563014, 0.580956, 0.598180, 0.643036, 0.692914, 0.751047, 0.820662" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.975668, 0.995282, 1.014112, 1.063148, 1.117676, 1.181226, 1.257330", \
+          "0.963927, 0.983541, 1.002371, 1.051406, 1.105934, 1.169485, 1.245588", \
+          "0.952655, 0.972269, 0.991099, 1.040135, 1.094663, 1.158213, 1.234317", \
+          "0.923302, 0.942916, 0.961746, 1.010781, 1.065309, 1.128860, 1.204963", \
+          "0.890661, 0.910275, 0.929105, 0.978141, 1.032668, 1.096219, 1.172322", \
+          "0.852619, 0.872233, 0.891063, 0.940099, 0.994626, 1.058177, 1.134280", \
+          "0.807062, 0.826677, 0.845507, 0.894542, 0.949070, 1.012621, 1.088724" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKA;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000" \
+        );
+        }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.002184, 0.002124, 0.002066, 0.001916, 0.001749, 0.001555, 0.001407");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000");
+          }
+      }
+    }
+    pin(WENA) {
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0004147;
+      timing() {
+        related_pin : CLKA;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKA;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279" \
+        );
+        }
+      }
+      internal_power() {
+      related_pg_pin : "VDDPE";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("3.285461, 3.285339, 3.285221, 3.284916, 3.284576, 3.284180, 3.283706");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("3.269063, 3.268937, 3.268816, 3.268501, 3.268151, 3.267743, 3.267255");
+          }
+      }
+     }
+    bus(AA) {
+      bus_type : sram_dp_metro_ADDRESS;
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0005143;
+      timing() {
+        related_pin : CLKA;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.696366, 0.710780, 0.724617, 0.760650, 0.800720, 0.847419, 0.903344", \
+          "0.684625, 0.699038, 0.712875, 0.748909, 0.788978, 0.835678, 0.891602", \
+          "0.673353, 0.687767, 0.701604, 0.737637, 0.777707, 0.824406, 0.880331", \
+          "0.644000, 0.658413, 0.672250, 0.708284, 0.748353, 0.795053, 0.850977", \
+          "0.611359, 0.625772, 0.639609, 0.675643, 0.715712, 0.762412, 0.818336", \
+          "0.573317, 0.587731, 0.601567, 0.637601, 0.677671, 0.724370, 0.780295", \
+          "0.527761, 0.542174, 0.556011, 0.592045, 0.632114, 0.678814, 0.734738" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.695715, 0.710985, 0.725645, 0.763821, 0.806272, 0.855748, 0.914997", \
+          "0.683974, 0.699244, 0.713903, 0.752079, 0.794531, 0.844007, 0.903255", \
+          "0.672702, 0.687972, 0.702632, 0.740808, 0.783259, 0.832735, 0.891984", \
+          "0.643349, 0.658619, 0.673278, 0.711454, 0.753906, 0.803382, 0.862630", \
+          "0.610708, 0.625978, 0.640638, 0.678813, 0.721265, 0.770741, 0.829990", \
+          "0.572666, 0.587936, 0.602596, 0.640771, 0.683223, 0.732699, 0.791948", \
+          "0.527109, 0.542380, 0.557039, 0.595215, 0.637667, 0.687142, 0.746391" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKA;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.738797, 0.724383, 0.710547, 0.674513, 0.634443, 0.587744, 0.531819", \
+          "0.750538, 0.736125, 0.722288, 0.686254, 0.646185, 0.599485, 0.543561", \
+          "0.761810, 0.747396, 0.733559, 0.697526, 0.657456, 0.610757, 0.554832", \
+          "0.791163, 0.776750, 0.762913, 0.726879, 0.686810, 0.640110, 0.584186", \
+          "0.823804, 0.809391, 0.795554, 0.759520, 0.719451, 0.672751, 0.616827", \
+          "0.861846, 0.847433, 0.833596, 0.797562, 0.757492, 0.710793, 0.654868", \
+          "0.907402, 0.892989, 0.879152, 0.843118, 0.803049, 0.756349, 0.700425" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.724326, 0.709055, 0.694396, 0.656220, 0.613768, 0.564293, 0.505044", \
+          "0.736067, 0.720797, 0.706137, 0.667961, 0.625510, 0.576034, 0.516785", \
+          "0.747339, 0.732068, 0.717409, 0.679233, 0.636781, 0.587306, 0.528057", \
+          "0.776692, 0.761422, 0.746762, 0.708586, 0.666135, 0.616659, 0.557410", \
+          "0.809333, 0.794062, 0.779403, 0.741227, 0.698776, 0.649300, 0.590051", \
+          "0.847375, 0.832104, 0.817445, 0.779269, 0.736817, 0.687342, 0.628093", \
+          "0.892931, 0.877661, 0.863001, 0.824825, 0.782374, 0.732898, 0.673649" \
+        );
+        }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.461221, 0.461170, 0.461121, 0.460995, 0.460854, 0.460690, 0.460494");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.486987, 0.487016, 0.487044, 0.487117, 0.487199, 0.487293, 0.487407");
+          }
+      }
+    }
+    bus(DA) {
+      bus_type : sram_dp_metro_DATA;
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      memory_write() {
+        address : AA;
+        clocked_on : "CLKA";
+      }
+      direction : input;
+      capacitance : 0.0001806;
+      timing() {
+        related_pin : CLKA;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.479354, 0.499964, 0.519750, 0.571275, 0.628571, 0.695348, 0.775316", \
+          "0.467613, 0.488223, 0.508008, 0.559534, 0.616830, 0.683607, 0.763574", \
+          "0.456341, 0.476951, 0.496737, 0.548262, 0.605558, 0.672335, 0.752303", \
+          "0.426988, 0.447598, 0.467384, 0.518909, 0.576205, 0.642982, 0.722949", \
+          "0.394347, 0.414957, 0.434743, 0.486268, 0.543564, 0.610341, 0.690308", \
+          "0.356305, 0.376915, 0.396701, 0.448226, 0.505522, 0.572299, 0.652267", \
+          "0.310748, 0.331359, 0.351144, 0.402670, 0.459966, 0.526743, 0.606710" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.478545, 0.500219, 0.521027, 0.575213, 0.635467, 0.705692, 0.789789", \
+          "0.466804, 0.488478, 0.509286, 0.563471, 0.623726, 0.693951, 0.778047", \
+          "0.455532, 0.477206, 0.498014, 0.552200, 0.612454, 0.682679, 0.766776", \
+          "0.426179, 0.447853, 0.468661, 0.522846, 0.583101, 0.653326, 0.737422", \
+          "0.393538, 0.415212, 0.436020, 0.490206, 0.550460, 0.620685, 0.704782", \
+          "0.355496, 0.377170, 0.397978, 0.452164, 0.512418, 0.582643, 0.666740", \
+          "0.309940, 0.331614, 0.352421, 0.406607, 0.466862, 0.537087, 0.621183" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKA;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "1.023274, 1.002664, 0.982878, 0.931353, 0.874057, 0.807280, 0.727313", \
+          "1.035016, 1.014405, 0.994620, 0.943094, 0.885798, 0.819021, 0.739054", \
+          "1.046287, 1.025677, 1.005891, 0.954366, 0.897070, 0.830293, 0.750326", \
+          "1.075641, 1.055030, 1.035245, 0.983719, 0.926423, 0.859646, 0.779679", \
+          "1.108281, 1.087671, 1.067886, 1.016360, 0.959064, 0.892287, 0.812320", \
+          "1.146323, 1.125713, 1.105927, 1.054402, 0.997106, 0.930329, 0.850362", \
+          "1.191880, 1.171270, 1.151484, 1.099958, 1.042662, 0.975885, 0.895918" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.982554, 0.960879, 0.940072, 0.885886, 0.825631, 0.755406, 0.671310", \
+          "0.994295, 0.972620, 0.951813, 0.897627, 0.837373, 0.767148, 0.683051", \
+          "1.005566, 0.983892, 0.963085, 0.908899, 0.848644, 0.778419, 0.694323", \
+          "1.034920, 1.013245, 0.992438, 0.938252, 0.877998, 0.807773, 0.723676", \
+          "1.067561, 1.045886, 1.025079, 0.970893, 0.910638, 0.840414, 0.756317", \
+          "1.105603, 1.083928, 1.063121, 1.008935, 0.948680, 0.878455, 0.794359", \
+          "1.151159, 1.129485, 1.108677, 1.054491, 0.994237, 0.924012, 0.839915" \
+        );
+        }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        when : "(! \
+                   (WENA) \
+                   )";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.088551, 0.088685, 0.088815, 0.089151, 0.089525, 0.089961, 0.090483");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.088091, 0.088206, 0.088318, 0.088607, 0.088929, 0.089305, 0.089754");
+          }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        when : "( \
+                   (WENA) \
+                   )";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.007368, 0.007446, 0.007522, 0.007719, 0.007938, 0.008193, 0.008637");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.010205, 0.010320, 0.010432, 0.010721, 0.011044, 0.011419, 0.011869");
+          }
+       }
+    }
+    pin(CLKB) {
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0030115;
+      clock : true;
+      max_transition : 1.000;
+      timing() {
+        related_pin : "CLKA" ;
+        timing_type : setup_rising ;
+        sdf_cond : "contB_EMAB2eq0andEMAB1eq0andEMAB0eq0";
+        rise_constraint(sram_dp_metro_clk_setup_constraint_template) {
+          index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+          index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+          values ( \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000", \
+            "999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000, 999.000000" \
+          );
+        }
+      }
+      min_pulse_width_high : 0.150 ;
+      min_pulse_width_low : 0.533 ;
+      min_period : 10.283 ;
+      minimum_period() {
+        constraint : 10.283 ;
+        sdf_cond : "EMAB2eq1andEMAB1eq1andEMAB0eq1";
+      }
+        internal_power() {
+        related_pg_pin : "VDDCE";
+        when : "(!CENB & ! \
+                  (WENB) \
+                   ) \
+                  ";
+          rise_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("20.429965, 20.429965, 20.429965, 20.429965, 20.429965, 20.429965, 20.429965");
+          }
+          fall_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.102793, 0.102793, 0.102793, 0.102793, 0.102793, 0.102793, 0.102793");
+          }
+      }
+            
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        when : "(CENB)";
+          rise_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.078071, 0.078071, 0.078071, 0.078071, 0.078071, 0.078071, 0.078071");
+          }
+          fall_power(sram_dp_metro_energy_template_clkslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.087155, 0.087155, 0.087155, 0.087155, 0.087155, 0.087155, 0.087155");
+          }
+      }
+    }
+
+    pin(CENB) {
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0001870;
+      timing() {
+        related_pin : CLKB;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.731619, 0.749561, 0.766786, 0.811641, 0.861520, 0.919652, 0.989267", \
+          "0.719878, 0.737820, 0.755044, 0.799900, 0.849779, 0.907911, 0.977526", \
+          "0.708606, 0.726548, 0.743773, 0.788628, 0.838507, 0.896639, 0.966254", \
+          "0.679253, 0.697195, 0.714419, 0.759275, 0.809154, 0.867286, 0.936901", \
+          "0.646612, 0.664554, 0.681779, 0.726634, 0.776513, 0.834645, 0.904260", \
+          "0.608570, 0.626512, 0.643737, 0.688592, 0.738471, 0.796603, 0.866218", \
+          "0.563014, 0.580956, 0.598180, 0.643036, 0.692914, 0.751047, 0.820662" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.975668, 0.995282, 1.014112, 1.063148, 1.117676, 1.181226, 1.257330", \
+          "0.963927, 0.983541, 1.002371, 1.051406, 1.105934, 1.169485, 1.245588", \
+          "0.952655, 0.972269, 0.991099, 1.040135, 1.094663, 1.158213, 1.234317", \
+          "0.923302, 0.942916, 0.961746, 1.010781, 1.065309, 1.128860, 1.204963", \
+          "0.890661, 0.910275, 0.929105, 0.978141, 1.032668, 1.096219, 1.172322", \
+          "0.852619, 0.872233, 0.891063, 0.940099, 0.994626, 1.058177, 1.134280", \
+          "0.807062, 0.826677, 0.845507, 0.894542, 0.949070, 1.012621, 1.088724" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKB;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000", \
+          "0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000" \
+        );
+        }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.002184, 0.002124, 0.002066, 0.001916, 0.001749, 0.001555, 0.001407");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000");
+          }
+      }
+    }
+    pin(WENB) {
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0004147;
+      timing() {
+        related_pin : CLKB;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126", \
+          "0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126, 0.620126" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKB;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489", \
+          "1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489, 1.404489" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279", \
+          "0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279, 0.198279" \
+        );
+        }
+      }
+      internal_power() {
+      related_pg_pin : "VDDPE";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("3.285461, 3.285339, 3.285221, 3.284916, 3.284576, 3.284180, 3.283706");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("3.269063, 3.268937, 3.268816, 3.268501, 3.268151, 3.267743, 3.267255");
+          }
+      }
+     }
+    bus(AB) {
+      bus_type : sram_dp_metro_ADDRESS;
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      direction : input;
+      capacitance : 0.0005143;
+      timing() {
+        related_pin : CLKB;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.696366, 0.710780, 0.724617, 0.760650, 0.800720, 0.847419, 0.903344", \
+          "0.684625, 0.699038, 0.712875, 0.748909, 0.788978, 0.835678, 0.891602", \
+          "0.673353, 0.687767, 0.701604, 0.737637, 0.777707, 0.824406, 0.880331", \
+          "0.644000, 0.658413, 0.672250, 0.708284, 0.748353, 0.795053, 0.850977", \
+          "0.611359, 0.625772, 0.639609, 0.675643, 0.715712, 0.762412, 0.818336", \
+          "0.573317, 0.587731, 0.601567, 0.637601, 0.677671, 0.724370, 0.780295", \
+          "0.527761, 0.542174, 0.556011, 0.592045, 0.632114, 0.678814, 0.734738" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.695715, 0.710985, 0.725645, 0.763821, 0.806272, 0.855748, 0.914997", \
+          "0.683974, 0.699244, 0.713903, 0.752079, 0.794531, 0.844007, 0.903255", \
+          "0.672702, 0.687972, 0.702632, 0.740808, 0.783259, 0.832735, 0.891984", \
+          "0.643349, 0.658619, 0.673278, 0.711454, 0.753906, 0.803382, 0.862630", \
+          "0.610708, 0.625978, 0.640638, 0.678813, 0.721265, 0.770741, 0.829990", \
+          "0.572666, 0.587936, 0.602596, 0.640771, 0.683223, 0.732699, 0.791948", \
+          "0.527109, 0.542380, 0.557039, 0.595215, 0.637667, 0.687142, 0.746391" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKB;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.738797, 0.724383, 0.710547, 0.674513, 0.634443, 0.587744, 0.531819", \
+          "0.750538, 0.736125, 0.722288, 0.686254, 0.646185, 0.599485, 0.543561", \
+          "0.761810, 0.747396, 0.733559, 0.697526, 0.657456, 0.610757, 0.554832", \
+          "0.791163, 0.776750, 0.762913, 0.726879, 0.686810, 0.640110, 0.584186", \
+          "0.823804, 0.809391, 0.795554, 0.759520, 0.719451, 0.672751, 0.616827", \
+          "0.861846, 0.847433, 0.833596, 0.797562, 0.757492, 0.710793, 0.654868", \
+          "0.907402, 0.892989, 0.879152, 0.843118, 0.803049, 0.756349, 0.700425" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.724326, 0.709055, 0.694396, 0.656220, 0.613768, 0.564293, 0.505044", \
+          "0.736067, 0.720797, 0.706137, 0.667961, 0.625510, 0.576034, 0.516785", \
+          "0.747339, 0.732068, 0.717409, 0.679233, 0.636781, 0.587306, 0.528057", \
+          "0.776692, 0.761422, 0.746762, 0.708586, 0.666135, 0.616659, 0.557410", \
+          "0.809333, 0.794062, 0.779403, 0.741227, 0.698776, 0.649300, 0.590051", \
+          "0.847375, 0.832104, 0.817445, 0.779269, 0.736817, 0.687342, 0.628093", \
+          "0.892931, 0.877661, 0.863001, 0.824825, 0.782374, 0.732898, 0.673649" \
+        );
+        }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.461221, 0.461170, 0.461121, 0.460995, 0.460854, 0.460690, 0.460494");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.486987, 0.487016, 0.487044, 0.487117, 0.487199, 0.487293, 0.487407");
+          }
+      }
+    }
+    bus(DB) {
+      bus_type : sram_dp_metro_DATA;
+      related_power_pin : "VDDPE";
+      related_ground_pin : "VSSE";
+      memory_write() {
+        address : AB;
+        clocked_on : "CLKB";
+      }
+      direction : input;
+      capacitance : 0.0001806;
+      timing() {
+        related_pin : CLKB;
+        timing_type : setup_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.479354, 0.499964, 0.519750, 0.571275, 0.628571, 0.695348, 0.775316", \
+          "0.467613, 0.488223, 0.508008, 0.559534, 0.616830, 0.683607, 0.763574", \
+          "0.456341, 0.476951, 0.496737, 0.548262, 0.605558, 0.672335, 0.752303", \
+          "0.426988, 0.447598, 0.467384, 0.518909, 0.576205, 0.642982, 0.722949", \
+          "0.394347, 0.414957, 0.434743, 0.486268, 0.543564, 0.610341, 0.690308", \
+          "0.356305, 0.376915, 0.396701, 0.448226, 0.505522, 0.572299, 0.652267", \
+          "0.310748, 0.331359, 0.351144, 0.402670, 0.459966, 0.526743, 0.606710" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.478545, 0.500219, 0.521027, 0.575213, 0.635467, 0.705692, 0.789789", \
+          "0.466804, 0.488478, 0.509286, 0.563471, 0.623726, 0.693951, 0.778047", \
+          "0.455532, 0.477206, 0.498014, 0.552200, 0.612454, 0.682679, 0.766776", \
+          "0.426179, 0.447853, 0.468661, 0.522846, 0.583101, 0.653326, 0.737422", \
+          "0.393538, 0.415212, 0.436020, 0.490206, 0.550460, 0.620685, 0.704782", \
+          "0.355496, 0.377170, 0.397978, 0.452164, 0.512418, 0.582643, 0.666740", \
+          "0.309940, 0.331614, 0.352421, 0.406607, 0.466862, 0.537087, 0.621183" \
+        );
+        }
+      }
+      timing() {
+        related_pin : CLKB;
+        timing_type : hold_rising ;
+        rise_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "1.023274, 1.002664, 0.982878, 0.931353, 0.874057, 0.807280, 0.727313", \
+          "1.035016, 1.014405, 0.994620, 0.943094, 0.885798, 0.819021, 0.739054", \
+          "1.046287, 1.025677, 1.005891, 0.954366, 0.897070, 0.830293, 0.750326", \
+          "1.075641, 1.055030, 1.035245, 0.983719, 0.926423, 0.859646, 0.779679", \
+          "1.108281, 1.087671, 1.067886, 1.016360, 0.959064, 0.892287, 0.812320", \
+          "1.146323, 1.125713, 1.105927, 1.054402, 0.997106, 0.930329, 0.850362", \
+          "1.191880, 1.171270, 1.151484, 1.099958, 1.042662, 0.975885, 0.895918" \
+        );
+        }
+        fall_constraint(sram_dp_metro_constraint_template) {
+        index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        index_2 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+        values ( \
+          "0.982554, 0.960879, 0.940072, 0.885886, 0.825631, 0.755406, 0.671310", \
+          "0.994295, 0.972620, 0.951813, 0.897627, 0.837373, 0.767148, 0.683051", \
+          "1.005566, 0.983892, 0.963085, 0.908899, 0.848644, 0.778419, 0.694323", \
+          "1.034920, 1.013245, 0.992438, 0.938252, 0.877998, 0.807773, 0.723676", \
+          "1.067561, 1.045886, 1.025079, 0.970893, 0.910638, 0.840414, 0.756317", \
+          "1.105603, 1.083928, 1.063121, 1.008935, 0.948680, 0.878455, 0.794359", \
+          "1.151159, 1.129485, 1.108677, 1.054491, 0.994237, 0.924012, 0.839915" \
+        );
+        }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        when : "(! \
+                   (WENB) \
+                   )";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.088551, 0.088685, 0.088815, 0.089151, 0.089525, 0.089961, 0.090483");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.088091, 0.088206, 0.088318, 0.088607, 0.088929, 0.089305, 0.089754");
+          }
+      }
+      internal_power() {
+        related_pg_pin : "VDDPE";
+        when : "( \
+                   (WENB) \
+                   )";
+          rise_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.007368, 0.007446, 0.007522, 0.007719, 0.007938, 0.008193, 0.008637");
+          }
+          fall_power(sram_dp_metro_energy_template_sigslew) {
+            index_1 ("0.0062, 0.0112, 0.0160, 0.0285, 0.0424, 0.0586, 0.0780");
+            values ("0.010205, 0.010320, 0.010432, 0.010721, 0.011044, 0.011419, 0.011869");
+          }
+       }
+    }
+ }
+}
+    

@@ -1,0 +1,14 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2017 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+Version: 17.22-s017_1, built Sun Apr 01 2018
+Options: winon 
+Date:    Thu May 02 14:29:56 2024
+Host:    Rao1 (x86_64 w/Linux 3.10.0-1160.80.1.el7.x86_64) (4cores*4cpus*1physical cpu*Intel(R) Xeon(R) E-2224G CPU @ 3.50GHz 8192KB) (32159592KB)
+OS:      CentOS Linux release 7.9.2009 (Core)
+
+Checking out license: Genus_Synthesis
+couldn't read file "winon": no such file or directory
+Abnormal exit.

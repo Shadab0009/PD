@@ -1,0 +1,266 @@
+                          CONFORMAL (R)
+                   Version 19.10-p100 (03-May-2019) (64 bit executable)
+   Copyright (c) Cadence Design Systems, Inc., 1997-2019. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+CPU time     : 0.19    seconds
+Elapse time  : 1       seconds
+Memory usage : 211.14  M bytes
+// Command: set lowpower option -power_domain_check
+// Command: set lowpower option -native_1801 -golden_analysis_style post_synthesis -revised_analysis_style post_route
+// Command: set undefined cell black_box -noascend -both
+// Command: read lef file -revised ../LIBS/lef/gsclib045_tech.lef \
+//                        ../LIBS/lef/gsclib045_macro.lef
+// Parsing file '../LIBS/lef/gsclib045_tech.lef' . .
+// Parsing file '../LIBS/lef/gsclib045_macro.lef' . .
+// Note: (LEF_PARSE1a) No LEF macros defined (occurrence:1)
+// Command: read library -liberty -statetable -lp all ../LIBS/lib/* -both
+// Parsing file ../LIBS/lib/slow_vdd1v0.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v0_extvdd1v0.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v0_extvdd1v2.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v2.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v2_extvdd1v0.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v2_extvdd1v2.lib ...
+// Warning: (RTL9.17) Cell doesn't have any output pins or all output pins are undriven (blackboxed) (occurrence:2)
+// Warning: (IGN3.2) Duplicate modules/entities are detected. Subsequent modules/entities are ignored (occurrence:528)
+// Warning: (LIB_LINT_106) Cell does not have any pg_pin definition (occurrence:954)
+// Note: Read Liberty library successfully
+CPU time     : 2.38    seconds
+Elapse time  : 4       seconds
+Memory usage : 269.38  M bytes
+// Command: read design -verilog -golden -lastmod \
+//          	../LAB4_GENUS_LEGACY/top.vg
+// Parsing file ../LAB4_GENUS_LEGACY/top.vg ...
+// Golden root module is set to 'top'
+// Warning: (RTL2.13) Undriven pin is detected (occurrence:8)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:8)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:2)
+// Warning: There are 8 undriven nets in Golden
+// Warning: There are 8 undriven pins in Golden
+// Note: Read VERILOG design successfully
+// Command: read design -verilog -revised -lastmod \
+//          	../LAB6_CLP_POSTROUTE/top_phy.vg
+// Parsing file ../LAB6_CLP_POSTROUTE/top_phy.vg ...
+// Revised root module is set to 'top'
+// Warning: (RTL2.13) Undriven pin is detected (occurrence:8)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:8)
+// Note: (HRC3.5b) Open output port connection is detected (occurrence:2)
+// Warning: (HRC3.10) Input port connects to instance output pin. This might cause multiple drivers to the net (occurrence:2)
+// Warning: There are 8 undriven nets in Revised
+// Warning: There are 8 undriven pins in Revised
+// Note: Read VERILOG design successfully
+// Command: read power intent -1801 ../1801/top.upf -golden
+CPU time     : 2.80    seconds
+Elapse time  : 5       seconds
+Memory usage : 288.58  M bytes
+// Command: read power intent -1801 ../1801/top.upf -revised
+CPU time     : 3.16    seconds
+Elapse time  : 5       seconds
+Memory usage : 291.32  M bytes
+// Command: substitute blackbox model -golden
+// Warning: This command is obsolete. Use command 'REAd DEsign -MErge BBox' instead.
+// Warning: There are 8 undriven nets in Golden
+// Warning: There are 8 undriven pins in Golden
+// Command: report design data
+============================================
+Summary           Golden         Revised
+============================================
+Design-modules         3               3
+Library-cells         19              30
+============================================
+Primitives      Golden              Revised
+============================================
+INPUT      *         8                   13
+OUTPUT               9                    9
+--------------------------------------------
+AND                 27                   27
+BUF        *         0                    9
+BUFIF0     *         0                    2
+DFF                  7                    7
+INV                 27                   27
+OR                   7                    7
+TIE0       *         0                    2
+XOR                  3                    3
+--------------------------------------------
+Total               71                   84
+
+// Command: report black box
+// Command: uniquify -all -nolib
+Uniquified 0 module(s)
+// Warning: The 'uniquify' command was executed after the 'read power intent' command. The recommended usage is to uniquify the design prior to reading in the power intent. The 'uniquify' command executed after the 'read power intent' command may result in unexpected inconsistencies in the power intent database, which may impact correctness of low power compare features such as 'compare power consistency' and 'compare power grid'.
+// Command: set analyze option -auto
+// Command: assign pin direction OUT top VDD1 -revised
+// Command: assign pin direction OUT top VDD2 -revised
+// Command: add ignored outputs VDD1 -revised
+// Command: add ignored outputs VDD2 -revised
+// Command: set system mode lec
+// Processing Golden ...
+// Modeling Golden ...
+// (F28) Converted 8 internal output port(s) to inout port(s)
+// Processing Revised ...
+// Modeling Revised ...
+// (F1) Created 2 wire resolution gate(s) due to multiple-driven net(s)
+// (F28) Converted 10 internal output port(s) to inout port(s)
+// Mapping key points ...
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            8      9      7         24      
+--------------------------------------------------------------------------------
+Revised           8      9      7         24      
+================================================================================
+// Running automatic setup...
+// Automatic setup finished.
+// Command: report unmapped points -summary
+There is no unmapped point
+// Command: report unmapped points -extra -unreachable -notmapped
+There is no unmapped point
+// Command: add compared points -all
+// 16 compared points added to compare list
+// Command: compare
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           9      7         16      
+================================================================================
+// Command: report compare data -class nonequivalent -class abort -class notcompared
+0 Non-equivalent point(s) reported
+0 Abort point(s) reported
+0 Not-compared point(s) reported
+0 compared point(s) reported
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           9      7         16      
+================================================================================
+// Command: report verification -verbose
+================================================================================
+                            Verification Report
+--------------------------------------------------------------------------------
+Category                                                                  Count
+--------------------------------------------------------------------------------
+1. Non-standard modeling options used:                                      0
+     Tri-stated output:                                        checked
+     Revised X signals set to E:                               yes
+     Floating signals tied to Z:                               yes
+     Command "add clock" for clock-gating:                     not used
+--------------------------------------------------------------------------------
+2. Incomplete verification:                                                 1
+     All primary outputs are mapped:                           yes
+     Not-mapped DFF/DLAT is detected:                          no
+     All mapped points are added as compare points:            yes
+     All compared points are compared:                         yes
+     User added black box:                                     no
+     Black box mapped with different module name:              no
+     Empty module is not black boxed:                          no
+     Command "add ignore outputs" used:                        yes *
+     Always false constraints detected:                        no
+--------------------------------------------------------------------------------
+3. User modification to design:                                             0
+     Change gate type:                                         no
+     Change wire:                                              no
+     Primary input added by user:                              no
+--------------------------------------------------------------------------------
+4. Conformal Constraint Designer clock domain crossing checks recommended:  0
+     Multiple clocks in the design:                            no
+--------------------------------------------------------------------------------
+5. Design ambiguity:                                                        1
+     Duplicate module definition:                              yes *
+     Black box due to undefined cells:                         no
+     Golden design has abnormal ratio of unreachable gates:    no
+     Ratio of golden unreachable gates:                        0%
+     Revised design has abnormal ratio of unreachable gates:   no
+     Ratio of revised unreachable gates:                       0%
+     All primary input bus ordering is consistent:             yes
+     All primary output bus ordering is consistent:            yes
+--------------------------------------------------------------------------------
+6. Compare Results:                                                        PASS
+     Number of EQ compare points:                              16
+     Number of NON-EQ compare points:                          0
+     Number of Aborted compare points:                         0
+     Number of Uncompared compare points :                     0
+================================================================================
+// Command: report statistics
+Mapping and compare statistics
+================================================================================
+                     Compare Result       Golden            Revised
+--------------------------------------------------------------------------------
+Root module name                          top               top               
+
+Primary inputs                                 8                  8
+   Mapped                                      8                  8
+
+Primary outputs                                9                  9
+   Mapped                                      9                  9
+      Equivalent                  9
+
+State key points                               7                  7
+   Mapped                                      7                  7
+      Equivalent                  7
+================================================================================
+// Command: compare power consistency
+// Warning: The 'uniquify' command was executed after the 'read power intent' command. The recommended usage is to uniquify the design prior to reading in the power intent. The 'uniquify' command executed after the 'read power intent' command may result in unexpected inconsistencies in the power intent database, which may impact correctness of 'compare power consistency'. In future Conformal releases, this warning will be elevated to an error to enforce the recommended usage.
+// Power Consistency Compare (Supply Set): Non-Equivalent
+// Power Consistency Compare (Retention Strategy): Equivalent
+================================================================================
+State Element/PI/PO Supply Set Equivalence Checking
+================================================================================
+Class             DFF       DLAT      PO        PI        BBOX      Total
+--------------------------------------------------------------------------------
+Equivalent        0         0         1         8         0         9         
+Non-equivalent    7         0         0         0         0         7         
+Not compared      0         0         0         0         0         0         
+--------------------------------------------------------------------------------
+Total             7         0         1         8         0         16        
+================================================================================
+================================================================================
+Comparison of State Retention Insertion Specification
+================================================================================
+Class             DFF       DLAT      Total
+--------------------------------------------------------------------------------
+Equivalent        7         0         7         
+Non-equivalent    0         0         0         
+--------------------------------------------------------------------------------
+Total             7         0         7         
+================================================================================
+// Command: report compared consistency
+// Power Consistency Compare (Supply Set): Non-Equivalent
+// Power Consistency Compare (Retention Strategy): Equivalent
+================================================================================
+State Element/PI/PO Supply Set Equivalence Checking
+================================================================================
+Class             DFF       DLAT      PO        PI        BBOX      Total
+--------------------------------------------------------------------------------
+Equivalent        0         0         1         8         0         9         
+Non-equivalent    7         0         0         0         0         7         
+Not compared      0         0         0         0         0         0         
+--------------------------------------------------------------------------------
+Total             7         0         1         8         0         16        
+================================================================================
+================================================================================
+Comparison of State Retention Insertion Specification
+================================================================================
+Class             DFF       DLAT      Total
+--------------------------------------------------------------------------------
+Equivalent        7         0         7         
+Non-equivalent    0         0         0         
+--------------------------------------------------------------------------------
+Total             7         0         7         
+================================================================================
+// Command: vpxmode
+In Vpx mode already.
+// Command: analyze abort -compare
+There is no abort/specified point to be analyzed.
+// Command: tclmode
+// Command: rm -rf reports
+// Command: mkdir reports
+// Command: vpxmode
+// Command: report compare data -noneq > reports/noneq.rpt
+// Command: report compare data -abort > reports/abort.rpt
+// Command: exit -f

@@ -1,0 +1,253 @@
+# Conformal Low Power (CLP) Version 11.10-p100 (27-Oct-2011) (64 bit executable)
+set_cpf_version 1.1
+set LIBS ../LIBS/lib
+
+set 1v08_ram_lib "\
+    $LIBS/ram/RAM_4096x32.lib \
+"
+set 1v08_lp_lib "\
+    $LIBS/slow_vdd1v2_extvdd1v2.lib \
+    $LIBS/slow_vdd1v2_extvdd1v0.lib \
+"
+set 1v08_std_lib "\
+    $LIBS/slow.lib \
+"
+
+set 0v9_ram_lib "\
+    $LIBS/ram/RAM2P_128x16.lib \
+    $LIBS/ram/RAM2P_1024x32.lib \
+"
+set 0v9_lp_lib "\
+    $LIBS/slow_vdd1v0_extvdd1v2.lib \
+    $LIBS/slow_vdd1v0_extvdd1v0.lib \
+"
+set 0v9_std_lib "\
+    $LIBS/slow.lib \
+"
+
+define_library_set -name 1v08_max -libraries \
+    "$1v08_std_lib $1v08_lp_lib $1v08_ram_lib"
+
+define_library_set -name 0v9_max -libraries  \
+     "$0v9_lp_lib $0v9_std_lib $0v9_ram_lib"
+
+define_always_on_cell -cells { PINVX1 } -power ExtVDD -power_switchable VDD -ground VSS 
+define_always_on_cell -cells { PBUFX2 } -power ExtVDD -power_switchable VDD -ground VSS 
+
+define_isolation_cell -cells { ISONLX1_ON } -power VDD -ground VSS -enable \
+    ISOn -valid_location on 
+define_isolation_cell -cells { ISONLX1_OFF } -power_switchable VDD -power \
+    ExtVDD -ground VSS -enable ISOn -valid_location from 
+define_isolation_cell -cells { ISOLX1_ON } -power VDD -ground VSS -enable ISO \
+    -valid_location on 
+define_isolation_cell -cells { ISOLX1_OFF } -power_switchable VDD -power \
+    ExtVDD -ground VSS -enable ISO -valid_location from 
+define_isolation_cell -cells { ISOHX1_ON } -power VDD -ground VSS -enable ISO \
+    -valid_location on 
+define_isolation_cell -cells { ISOHX1_OFF } -power_switchable VDD -power \
+    ExtVDD -ground VSS -enable ISO -valid_location from 
+define_isolation_cell -cells { ISOHLDX1_ON } -power VDD -ground VSS -enable \
+    ISO -valid_location on 
+define_isolation_cell -cells { ISOHLDX1_OFF } -power_switchable VDD -power \
+    ExtVDD -ground VSS -enable ISO -valid_location from 
+
+define_level_shifter_cell -cells { LSLH_ISONL_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction up -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISOn -valid_location from 
+define_level_shifter_cell -cells { LSLH_ISONH_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction up -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISOn -valid_location from 
+define_level_shifter_cell -cells { LSLH_ISOL_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction up -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISO -valid_location from 
+define_level_shifter_cell -cells { LSLH_ISOH_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction up -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISO -valid_location from 
+define_level_shifter_cell -cells { LSLHX1_FROM } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction up \
+    -input_power_pin VDD -output_power_pin ExtVDD -ground VSS -valid_location \
+    from 
+define_level_shifter_cell -cells { LSHL_ISONL_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction down \
+    -output_power_pin VDD -ground VSS -enable ISOn -valid_location to 
+define_level_shifter_cell -cells { LSHL_ISONH_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction down \
+    -output_power_pin VDD -ground VSS -enable ISOn -valid_location to 
+define_level_shifter_cell -cells { LSHL_ISOL_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction down \
+    -output_power_pin VDD -ground VSS -enable ISO -valid_location to 
+define_level_shifter_cell -cells { LSHL_ISOH_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction down \
+    -output_power_pin VDD -ground VSS -enable ISO -valid_location to 
+define_level_shifter_cell -cells { LSHLX1_TO } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction down \
+    -output_power_pin VDD -ground VSS -valid_location to 
+define_level_shifter_cell -cells {LSLH_ISONL_X1_TO_ON} -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction up \
+    -input_power_pin ExtVDD -output_power_pin VDD -ground VSS -enable ISOn \
+    -valid_location to
+define_level_shifter_cell -cells { LSLH_ISONH_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction up \
+    -input_power_pin ExtVDD -output_power_pin VDD -ground VSS -enable ISOn \
+    -valid_location to 
+define_level_shifter_cell -cells { LSLH_ISOL_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction up \
+    -input_power_pin ExtVDD -output_power_pin VDD -ground VSS -enable ISO \
+    -valid_location to 
+define_level_shifter_cell -cells { LSLH_ISOH_X1_TO_ON } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction up \
+    -input_power_pin ExtVDD -output_power_pin VDD -ground VSS -enable ISO \
+    -valid_location to 
+define_level_shifter_cell -cells { LSLHX1_TO } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction up \
+    -input_power_pin ExtVDD -output_power_pin VDD -ground VSS -valid_location \
+    to 
+define_level_shifter_cell -cells { LSHL_ISONL_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction down -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISOn -valid_location from 
+define_level_shifter_cell -cells { LSHL_ISONH_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction down -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISOn -valid_location from 
+define_level_shifter_cell -cells { LSHL_ISOL_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction down -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISO -valid_location from 
+define_level_shifter_cell -cells { LSHL_ISOH_X1_FROM_OFF } \
+    -input_voltage_range 0.800:1.400 -output_voltage_range 0.800:1.400 \
+    -direction down -input_power_pin VDD -output_power_pin ExtVDD -ground VSS \
+    -enable ISO -valid_location from 
+define_level_shifter_cell -cells { LSHLX1_FROM } -input_voltage_range \
+    0.800:1.400 -output_voltage_range 0.800:1.400 -direction down \
+    -input_power_pin VDD -output_power_pin ExtVDD -ground VSS -valid_location \
+    from 
+
+define_power_switch_cell -cells { HSWX1 } -stage_1_enable !PSO -stage_1_output \
+    PSO_out -type header -power_switchable VDD -power ExtVDD \
+    -stage_1_saturation_current 2.612370e-03 -stage_1_on_resistance \
+    3.445147e+02 -leakage_current 5.970830e-10 
+define_power_switch_cell -cells { HSWNX1 } -stage_1_enable PSOn \
+    -stage_1_output PSOn_out -type header -power_switchable VDD -power ExtVDD \
+    -stage_1_saturation_current 2.612370e-03 -stage_1_on_resistance \
+    3.445147e+02 -leakage_current 5.970830e-10 
+define_power_switch_cell -cells { HSWDX1 } -stage_1_enable !PSO2 \
+    -stage_1_output PSO2_out -stage_2_enable !PSO1 -stage_2_output PSO1_out \
+    -type header -power_switchable VDD -power ExtVDD \
+    -stage_1_saturation_current 3.546200e-05 -stage_2_saturation_current \
+    1.567420e-03 -stage_1_on_resistance 2.537928e+04 -stage_2_on_resistance \
+    5.741920e+02 -leakage_current 7.374240e-10 
+define_power_switch_cell -cells { HSWDNX1 } -stage_1_enable PSO2n \
+    -stage_1_output PSO2n_out -stage_2_enable PSO1n -stage_2_output PSO1n_out \
+    -type header -power_switchable VDD -power ExtVDD \
+    -stage_1_saturation_current 3.546200e-05 -stage_2_saturation_current \
+    1.567420e-03 -stage_1_on_resistance 2.537928e+04 -stage_2_on_resistance \
+    5.741920e+02 -leakage_current 7.374240e-10 
+define_power_switch_cell -cells { FSWX1 } -stage_1_enable !PSO -stage_1_output \
+    PSO_out -type footer -ground_switchable VSS -ground ExtVSS \
+    -stage_1_saturation_current -2.241560e-03 -stage_1_on_resistance \
+    4.015061e+02 -leakage_current -8.177450e-10 
+define_power_switch_cell -cells { FSWNX1 } -stage_1_enable PSOn \
+    -stage_1_output PSOn_out -type footer -ground_switchable VSS -ground \
+    ExtVSS -stage_1_saturation_current -2.241560e-03 -stage_1_on_resistance \
+    4.015061e+02 -leakage_current -8.177450e-10 
+
+define_state_retention_cell -cells { SRDFFX1 } -cell_type SRDFFX1 -clock_pin \
+    CK -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFSX1 } -cell_type SRDFFSX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFSRX1 } -cell_type SRDFFSRX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFSRQX1 } -cell_type SRDFFSRQX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFSQX1 } -cell_type SRDFFSQX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFRX1 } -cell_type SRDFFRX1 -clock_pin \
+    CK -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFRQX1 } -cell_type SRDFFRQX1 \
+    -clock_pin CK -save_function RT -power_switchable VDD -power ExtVDD \
+    -ground VSS 
+define_state_retention_cell -cells { SRDFFQX1 } -cell_type SRDFFQX1 -clock_pin \
+    CK -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFNX1 } -cell_type SRDFFNX1 -clock_pin \
+    CKN -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFNSX1 } -cell_type SRDFFNSX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFNSRX1 } -cell_type SRDFFNSRX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFNSRQX1 } -cell_type SRDFFNSRQX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFNSQX1 } -cell_type SRDFFNSQX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { SRDFFNRX1 } -cell_type SRDFFNRX1 \
+    -clock_pin CKN -save_function RT -power_switchable VDD -power ExtVDD \
+    -ground VSS 
+define_state_retention_cell -cells { SRDFFNRQX1 } -cell_type SRDFFNRQX1 \
+    -clock_pin CKN -save_function RT -power_switchable VDD -power ExtVDD \
+    -ground VSS 
+define_state_retention_cell -cells { SRDFFNQX1 } -cell_type SRDFFNQX1 \
+    -clock_pin CKN -save_function RT -power_switchable VDD -power ExtVDD \
+    -ground VSS 
+define_state_retention_cell -cells { RTLATX1 } -cell_type RTLATX1 \
+    -always_on_pins { D } -clock_pin G -save_function RT -power_switchable VDD \
+    -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RTLATSRX1 } -cell_type RTLATSRX1 \
+    -always_on_pins { SN RN D } -clock_pin G -save_function RT \
+    -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RTLATRX1 } -cell_type RTLATRX1 \
+    -always_on_pins { RN D } -clock_pin G -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFX1 } -cell_type RDFFX1 -clock_pin CK \
+    -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFSX1 } -cell_type RDFFSX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFSRX1 } -cell_type RDFFSRX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFSRQX1 } -cell_type RDFFSRQX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFSQX1 } -cell_type RDFFSQX1 \
+    -always_on_pins { SN } -clock_pin CK -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFRX1 } -cell_type RDFFRX1 -clock_pin \
+    CK -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFRQX1 } -cell_type RDFFRQX1 -clock_pin \
+    CK -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFQX1 } -cell_type RDFFQX1 -clock_pin \
+    CK -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNX1 } -cell_type RDFFNX1 -clock_pin \
+    CKN -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNSX1 } -cell_type RDFFNSX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNSRX1 } -cell_type RDFFNSRX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNSRQX1 } -cell_type RDFFNSRQX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNSQX1 } -cell_type RDFFNSQX1 \
+    -always_on_pins { SN } -clock_pin CKN -save_function RT -power_switchable \
+    VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNRX1 } -cell_type RDFFNRX1 -clock_pin \
+    CKN -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+define_state_retention_cell -cells { RDFFNRQX1 } -cell_type RDFFNRQX1 \
+    -clock_pin CKN -save_function RT -power_switchable VDD -power ExtVDD \
+    -ground VSS 
+define_state_retention_cell -cells { RDFFNQX1 } -cell_type RDFFNQX1 -clock_pin \
+    CKN -save_function RT -power_switchable VDD -power ExtVDD -ground VSS 
+

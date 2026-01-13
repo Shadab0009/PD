@@ -1,0 +1,37 @@
+                           CONFORMAL (R) Verify                           
+           Version 21.10-s300 (22-Aug-2021) (64 bit executable)           
+   Copyright (c) Cadence Design Systems, Inc., 1997-2021. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+// Warning: This version is 1570 days old. You can download the latest version from http://downloads.cadence.com.
+
+// Command: set lowpower option -native_1801
+// Command: set lowpower option -analysis_style pre_simulation
+// Command: set lowpower option -power_voltage_tolerance 0:0.25
+// Command: read design -verilog $RTL_DIR/top.v
+// Parsing file ../RTL/top.v ...
+// design root module is set to 'top'
+// Warning: (RTL1.5b) Potential loss of RHS msb or carry-out bit (occurrence:1)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:8)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:6)
+// Note: Read VERILOG design successfully
+// Command: read power intent -1801 $UPF_DIR/top.upf
+CPU time     : 0.26    seconds
+Elapse time  : 0       seconds
+Memory usage : 59.48   M bytes
+// Command: get lowpower option -native_1801
+// Error: Unknown command get lowpower option -native_1801.
+// Command: get lowpower
+// Error: Unknown command get lowpower.
+// Command: man lowpower
+REPort LOwpower Filter (CLP-CMD)
+REPort LOwpower Info (CLP-CMD)
+SET LOwpower Option (CLP-CMD)
+CPU time     : 0.45    seconds
+Elapse time  : 108     seconds
+Memory usage : 60.31   M bytes
+// Command: exit

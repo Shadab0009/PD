@@ -1,0 +1,16 @@
+//
+// File created by:  xmverilog
+// Do not modify this file
+//
+-RUNMODE
+-DEFINE
+UPF
+-UPDATE
+-CDSLIB
+./xcelium.d/run.lnx8664.22.09.d/cdsrun.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.22.09.d/hdlrun.var
+-work
+worklib
+-messages
+/home/install/XCELIUM2209/tools/inca/files/1801/upf_package.sv

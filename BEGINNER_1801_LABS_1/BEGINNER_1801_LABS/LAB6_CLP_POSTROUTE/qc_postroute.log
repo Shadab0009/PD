@@ -1,0 +1,51 @@
+                           CONFORMAL (R) Verify                           
+           Version 19.10-p100 (03-May-2019) (64 bit executable)           
+   Copyright (c) Cadence Design Systems, Inc., 1997-2019. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+// Command: set lowpower option -native_1801 -analysis_style post_route -power_voltage_tolerance 0:0.25
+// Command: read lef file $LEF_DIR/gsclib045_tech.lef \
+//                        $LEF_DIR/gsclib045_macro.lef
+// Parsing file '../LIBS/lef/gsclib045_tech.lef' . .
+// Parsing file '../LIBS/lef/gsclib045_macro.lef' . .
+// Note: (LEF_PARSE1a) No LEF macros defined (occurrence:1)
+// Command: read library -statetable -liberty -lp \
+//                  $LIB_DIR/slow_vdd1v0_extvdd1v0.lib \
+//                  $LIB_DIR/slow_vdd1v0_extvdd1v2.lib \
+//                  $LIB_DIR/slow_vdd1v0.lib \
+//                  $LIB_DIR/slow_vdd1v2_extvdd1v0.lib \
+//                  $LIB_DIR/slow_vdd1v2_extvdd1v2.lib \
+//                  $LIB_DIR/slow_vdd1v2.lib
+// Parsing file ../LIBS/lib/slow_vdd1v0_extvdd1v0.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v0_extvdd1v2.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v0.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v2_extvdd1v0.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v2_extvdd1v2.lib ...
+// Parsing file ../LIBS/lib/slow_vdd1v2.lib ...
+// Warning: (RTL9.17) Cell doesn't have any output pins or all output pins are undriven (blackboxed) (occurrence:2)
+// Warning: (IGN3.2) Duplicate modules/entities are detected. Subsequent modules/entities are ignored (occurrence:528)
+// Warning: (LIB_LINT_106) Cell does not have any pg_pin definition (occurrence:954)
+// Note: Read Liberty library successfully
+CPU time     : 2.18    seconds
+Elapse time  : 45      seconds
+Memory usage : 249.30  M bytes
+// Command: analyze library -lowpower
+// Command: read design -verilog ./top_phy.vg 
+// Parsing file ./top_phy.vg ...
+// design root module is set to 'top'
+// Warning: (RTL2.13) Undriven pin is detected (occurrence:8)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:8)
+// Note: (HRC3.5b) Open output port connection is detected (occurrence:2)
+// Warning: (HRC3.10) Input port connects to instance output pin. This might cause multiple drivers to the net (occurrence:2)
+// Warning: There are 8 undriven nets in design
+// Warning: There are 8 undriven pins in design
+// Note: Read VERILOG design successfully
+// Command: read power intent -1801 $UPF_DIR/top.upf
+CPU time     : 2.44    seconds
+Elapse time  : 45      seconds
+Memory usage : 257.83  M bytes
+// Command: exit -f

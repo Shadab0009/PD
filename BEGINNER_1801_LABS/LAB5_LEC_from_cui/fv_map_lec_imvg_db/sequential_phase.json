@@ -1,0 +1,91 @@
+{
+ "filetype": "conformal-table",
+ "data": [
+  {
+   "Object": "/inst1/count_reg[3]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst1/count_reg[3]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/inst1/count_reg[2]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst1/count_reg[2]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/inst1/count_reg[1]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst1/count_reg[1]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/inst1/count_reg[0]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst1/count_reg[0]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/inst2/count_reg[2]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst2/count_reg[2]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/inst2/count_reg[1]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst2/count_reg[1]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  },
+  {
+   "Object": "/inst2/count_reg[0]/U$1",
+   "Type": "DFF",
+   "Mapping": "/inst2/count_reg[0]/U$1",
+   "Phase": "+",
+   "User Setup object phase inversion": "+",
+   "User Setup mapped object phase inversion": "+",
+   "highlite": 0
+  }
+ ],
+ "cols": [
+  {
+   "key": "Object"
+  },
+  {
+   "key": "Type"
+  },
+  {
+   "key": "Mapping"
+  },
+  {
+   "key": "Phase"
+  },
+  {
+   "key": "User Setup object phase inversion"
+  },
+  {
+   "key": "User Setup mapped object phase inversion"
+  }
+ ],
+ "sort": [
+  "-highlite"
+ ]
+}

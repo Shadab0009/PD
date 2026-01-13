@@ -1,0 +1,147 @@
+set_cpf_version 1.1
+
+# source technology part of CPF
+source ../INPUT/common_platform.cpf
+
+#################################################
+#
+#       Design part of the CPF
+#
+#################################################
+
+set_hierarchy_separator "/"
+
+set_design dma_mac
+
+create_power_nets -nets VDD -voltage 1.08
+create_power_nets -nets VDDm -voltage 0.9
+create_power_nets -nets VDDau -voltage 0.9 -internal
+create_power_nets -nets VDDlu -voltage 0.9 -internal
+create_ground_nets -nets VSS 
+
+###################################
+### Create 4 power domains: 
+### default PD: PDcore 1.08 Volts
+### PD09: 0.9 volts always-on
+### PDmac1: 0.9 volts can be shut-off
+### PDmac2: 0.9 volts can be shut-off
+########################################
+
+
+### PDcore
+
+create_power_domain -name PDcore -default 
+update_power_domain -name PDcore -primary_power_net VDD \
+                                 -primary_ground_net VSS
+
+### PDV09
+
+create_power_domain -name PD09
+update_power_domain -name PD09 -primary_power_net VDDm \
+                               -primary_ground_net VSS
+
+### PDmac1
+
+create_power_domain -name PDmac1 \
+        -instances ethernet_mac_1 \
+	-shutoff_condition {pcm_inst/pse[0]} \
+        -base_domains {PD09}
+	
+update_power_domain -name PDmac1 -primary_power_net VDDau \
+                                 -primary_ground_net VSS
+
+###PDmac2
+
+create_power_domain -name PDmac2 \
+        -instances ethernet_mac_2 \
+	-shutoff_condition {pcm_inst/pse[1]} \
+        -base_domains {PD09}
+
+update_power_domain -name PDmac2 -primary_power_net VDDlu \
+                                 -primary_ground_net VSS
+
+# Define the operating conditions and library sets
+create_nominal_condition -name high -voltage 1.08
+update_nominal_condition -name high -library_set 1v08_max
+create_nominal_condition -name low -voltage 0.9
+update_nominal_condition -name low -library_set 0v9_max
+create_nominal_condition -name off -voltage 0
+
+create_power_mode -name PMmacon -domain_conditions {PDcore@high PD09@low PDmac1@low PDmac2@low} -default
+create_power_mode -name PMmacoff -domain_conditions {PDcore@high PD09@low PDmac1@off PDmac2@off}
+create_power_mode -name PMmac1 -domain_conditions {PDcore@high PD09@low PDmac2@low PDmac1@off}
+create_power_mode -name PMmac2 -domain_conditions {PDcore@high PD09@low PDmac1@low PDmac2@off}
+
+update_power_mode -name PMmacon -sdc_files ../INPUT/rc.dma_mac_m.sdc
+update_power_mode -name PMmacoff -sdc_files ../INPUT/rc.dma_mac_m.slow.sdc
+update_power_mode -name PMmac1 -sdc_files ../INPUT/rc.dma_mac_m.sdc
+update_power_mode -name PMmac2 -sdc_files ../INPUT/rc.dma_mac_m.sdc
+
+#define global connections
+
+#create_global_connection -domain PDcore -net VDD -pins VDD
+#create_global_connection -domain PDcore -net VSS -pins VSS
+
+#create_global_connection -domain PDmac1 -net VDDm -pins VDDG
+#create_global_connection -domain PDmac1 -net VDDau -pins VDD
+#create_global_connection -domain PDmac1 -net VSS -pins VSS
+
+#create_global_connection -domain PDmac2 -net VDDm -pins VDDG
+#create_global_connection -domain PDmac2 -net VDDau -pins VDD
+#create_global_connection -domain PDmac2 -net VSS -pins VSS
+
+# create operating corners and analysis view
+
+create_operating_corner -name 1v08_max_oc -voltage 1.08 -library_set 1v08_max -temperature 125 -process 1
+create_operating_corner -name 0v9_max_oc  -voltage 0.9  -library_set 0v9_max  -temperature 125 -process 1
+create_operating_corner -name off         -voltage 0.0  -library_set 0v9_max  -temperature 125 -process 1
+
+create_analysis_view -name av_max1 -mode PMmac1    -domain_corners {PDcore@1v08_max_oc PD09@0v9_max_oc PDmac1@off PDmac2@0v9_max_oc}
+create_analysis_view -name av_max2 -mode PMmac2    -domain_corners {PDcore@1v08_max_oc PD09@0v9_max_oc PDmac1@0v9_max_oc PDmac2@off}
+create_analysis_view -name av_max3 -mode PMmacon   -domain_corners {PDcore@1v08_max_oc PD09@0v9_max_oc PDmac1@0v9_max_oc PDmac2@0v9_max_oc}
+create_analysis_view -name av_max4 -mode PMmacoff  -domain_corners {PDcore@1v08_max_oc PD09@0v9_max_oc PDmac1@off PDmac2@off}
+
+# create state_retention_rules
+
+create_state_retention_rule -name SRPG_rule1 -domain PDmac1 \
+    -restore_edge {!pcm_inst/psr[0]} -save_edge {pcm_inst/psr[0]}
+
+create_state_retention_rule -name SRPG_rule2 -domain PDmac2 \
+    -restore_edge {!pcm_inst/psr[1]} -save_edge {pcm_inst/psr[1]}
+
+
+create_level_shifter_rule -name shifter_rule1 -from PDmac1 -to PDcore
+update_level_shifter_rules -names shifter_rule1 -location to -prefix ls_mac1_
+
+create_level_shifter_rule -name shifter_rule2 -from PDmac2 -to PDcore
+update_level_shifter_rules -names shifter_rule2 -location to -prefix ls_mac2_
+
+# create_level_shifter_rule -name shifter_rule3 -from PDcore -to PDmac1
+# update_level_shifter_rules -names shifter_rule3 -location to
+
+# create_level_shifter_rule -name shifter_rule4 -from PDcore -to PDmac2
+# update_level_shifter_rules -names shifter_rule4 -location to
+
+
+# All low iso for MAC1
+create_isolation_rule -name iso_rule1 -from PDmac1 -to PDcore -isolation_condition {!pcm_inst/pice[0]} \
+   -isolation_output low
+update_isolation_rules -names iso_rule1 -location to -prefix iso_mac1_
+
+# All low iso for MAC2
+create_isolation_rule -name iso_rule2 -from PDmac2 -to PDcore -isolation_condition {!pcm_inst/pice[1]} \
+   -isolation_output low
+update_isolation_rules -names iso_rule2 -location to -prefix iso_mac2_
+
+# switch rules
+create_power_switch_rule -name pwr_switch_rule1 -domain PDmac1 \
+	-external_power_net VDDm
+update_power_switch_rule -name pwr_switch_rule1 \
+        -prefix CDN_SW_
+
+create_power_switch_rule -name pwr_switch_rule2 -domain PDmac2 \
+	-external_power_net VDDm
+update_power_switch_rule -name pwr_switch_rule2 \
+        -prefix CDN_SW_
+
+end_design

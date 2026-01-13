@@ -1,0 +1,3 @@
+linux> cd work
+set path for innovus
+linux>  innovus -init ../SCRIPTS/runIEEE1801Flow.tcl  
